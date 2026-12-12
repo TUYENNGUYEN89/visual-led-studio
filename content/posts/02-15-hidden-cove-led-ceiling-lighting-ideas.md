@@ -19,8 +19,8 @@ palette: "warm_amber"
 is_affiliate: true
 cta_title: "Shop the Exact Spotless COB LED & Diffuser Kit"
 cta_subtitle: "Includes 24V high-CRI COB LED strip, plaster-in aluminum channels, and flicker-free dimmable driver. (#ad)"
-cta_button: "View Recommended LED Kit & Wiring Checklist"
-cta_url: "https://www.amazon.com/?tag=YOUR_AMAZON_TAG"
+cta_button: "Get the Pro Smart LED Blueprint ($19)"
+cta_url: "https://payhip.com/b/z27HN"
 ---
 
 Nothing ruins a modern ceiling LED project faster than **visible dotted LED hotspots** reflecting off painted drywall. Achieving that seamless architectural ribbon of light requires pairing **high-density COB LED strips** with **deep frosted aluminum diffuser channels**.
