@@ -140,6 +140,7 @@ jobs:
 
   deploy-github-pages:
     needs: build
+     if: always() && needs.build.result == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -152,8 +153,10 @@ jobs:
   dispatch-pin:
     needs: build
     if: >
-      (github.event_name == 'schedule' && github.event.schedule == '0 2,8,14,20 * * *') ||
-      (github.event_name == 'workflow_dispatch' && (inputs.action == 'full_autopilot' || inputs.action == 'dispatch_pin_only'))
+      always() && needs.build.result == 'success' && (
+        (github.event_name == 'schedule' && github.event.schedule == '0 2,8,14,20 * * *') ||
+        (github.event_name == 'workflow_dispatch' && (inputs.action == 'full_autopilot' || inputs.action == 'dispatch_pin_only'))
+      )
     runs-on: ubuntu-latest
     steps:
       - name: Checkout latest main
