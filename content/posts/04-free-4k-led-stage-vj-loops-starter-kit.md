@@ -20,7 +20,7 @@ is_affiliate: false
 cta_title: "Download Free Lite Pack — 3 Seamless 4K/60fps LED Stage Loops ($0)"
 cta_subtitle: "Includes Neon Monolith Gate, Laser Horizon Pulse & Warm Gold Architecture in MP4 + Resolume DXV3."
 cta_button: "Get Free 3-Loop Pack ($0)"
-cta_url: "https://yourusername.beehiiv.com/subscribe"
+cta_url: "https://payhip.com/LuminaLEDStudio"
 ---
 
 Designing high-impact visuals for **free VJ loops 4K** requires engineering for real LED diode behavior rather than standard computer monitors. Highlight deep #000000 blacks for live LED panels, 124 BPM sync tips, and instant Resolume Arena setup.
