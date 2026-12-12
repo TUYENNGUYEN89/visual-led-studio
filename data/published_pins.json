@@ -1,3 +1,13 @@
 {
-  "published": []
+  "published": [
+    {
+      "pin_key": "15-hidden-cove-led-ceiling-lighting-ideas::v1",
+      "slug": "15-hidden-cove-led-ceiling-lighting-ideas",
+      "variant": 1,
+      "board_name": "Hidden Cove Lighting & Linear LED Interiors",
+      "mode": "webhook",
+      "published_at_utc": "2026-12-12T18:00:14.676039+00:00",
+      "http_status": 200
+    }
+  ]
 }
