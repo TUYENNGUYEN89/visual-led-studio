@@ -241,7 +241,7 @@ def render_pin_variant(
     template_name: str,
 ) -> Any:
     palette = PALETTES.get(post.get("palette", "cyber_cyan"), PALETTES["cyber_cyan"])
-    brand_domain = cfg["base_url"].replace("https://", "").replace("http://", "").upper()
+    brand_label = cfg.get("site_name", "LUMINALED STUDIO").upper()
 
     font_hook = find_font(28, bold=True)
     font_title = find_font(60, bold=True)
@@ -272,11 +272,11 @@ def render_pin_variant(
             draw.text(((PIN_WIDTH - lw) // 2, cur_y), line, font=font_title, fill=palette["text"])
             cur_y += 78
 
-        # Bottom CTA bar
-        draw.rounded_rectangle([140, 1345, 860, 1420], radius=38, fill=palette["panel"], outline=palette["primary"], width=2)
-        footer_text = f"FULL SPECS & GUIDE  •  {brand_domain}"
+        # Bottom CTA bar (centered safely above Pinterest bottom UI overlays)
+        draw.rounded_rectangle([140, 1300, 860, 1375], radius=38, fill=palette["panel"], outline=palette["primary"], width=2)
+        footer_text = f"FULL SPECS & GUIDE  •  {brand_label}"
         fb = draw.textbbox((0, 0), footer_text, font=font_footer)
-        draw.text(((PIN_WIDTH - (fb[2] - fb[0])) // 2, 1368), footer_text, font=font_footer, fill=palette["primary"])
+        draw.text(((PIN_WIDTH - (fb[2] - fb[0])) // 2, 1323), footer_text, font=font_footer, fill=palette["primary"])
         return canvas
 
     if template_name == "split_editorial":
@@ -301,11 +301,11 @@ def render_pin_variant(
             draw.text((76, cur_y), line, font=font_title, fill=palette["text"])
             cur_y += 78
 
-        draw.line([(76, 1365), (924, 1365)], fill=palette["secondary"], width=3)
-        draw.text((76, 1392), brand_domain, font=font_footer, fill=palette["muted"])
+        draw.line([(76, 1320), (924, 1320)], fill=palette["secondary"], width=3)
+        draw.text((76, 1345), brand_label, font=font_footer, fill=palette["muted"])
         cta_lbl = "TAP TO EXPLORE →"
         cb = draw.textbbox((0, 0), cta_lbl, font=font_footer)
-        draw.text((924 - (cb[2] - cb[0]), 1392), cta_lbl, font=font_footer, fill=palette["primary"])
+        draw.text((924 - (cb[2] - cb[0]), 1345), cta_lbl, font=font_footer, fill=palette["primary"])
         return canvas
 
     # Template 3: center_spotlight (Full-bleed darkened backdrop + central glowing glass card)
@@ -342,8 +342,8 @@ def render_pin_variant(
     sb = draw.textbbox((0, 0), sub_text, font=font_sub)
     draw.text(((PIN_WIDTH - (sb[2] - sb[0])) // 2, 1020), sub_text, font=font_sub, fill=palette["muted"])
 
-    fb = draw.textbbox((0, 0), brand_domain, font=font_footer)
-    draw.text(((PIN_WIDTH - (fb[2] - fb[0])) // 2, 1380), brand_domain, font=font_footer, fill=palette["text"])
+    fb = draw.textbbox((0, 0), brand_label, font=font_footer)
+    draw.text(((PIN_WIDTH - (fb[2] - fb[0])) // 2, 1320), brand_label, font=font_footer, fill=palette["text"])
     return canvas
 
 
