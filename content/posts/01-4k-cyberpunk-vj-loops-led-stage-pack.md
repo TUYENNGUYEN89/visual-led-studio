@@ -8,19 +8,19 @@ board: "4K VJ Loops & Resolume Motion Visuals"
 excerpt: "High-contrast 4K 60fps seamless LED wall visuals engineered with deep true blacks for DJ booths, techno clubs, and concert stages. Includes a free 3-loop lite download."
 keywords: "4K VJ loops, Resolume Arena visuals, LED wall stage design, concert LED backdrop, cyberpunk stage visuals, seamless motion loops"
 pin_titles:
-  - "15 Seamless 4K Cyberpunk VJ Loops for LED Walls (Free Lite Pack)"
-  - "Resolume Arena 60fps LED Stage Visuals With Deep True Blacks"
-  - "Upgrade Your DJ Booth LED Wall: 4K Seamless Cyber-Grid Loops"
+- "15 Seamless 4K Cyberpunk VJ Loops for LED Walls (Free Lite Pack)"
+- "Resolume Arena 60fps LED Stage Visuals With Deep True Blacks"
+- "Upgrade Your DJ Booth LED Wall: 4K Seamless Cyber-Grid Loops"
 pin_hooks:
-  - "FREE 3-LOOP PACK INSIDE"
-  - "4K 60FPS + DXV3 READY"
-  - "BUILT FOR LED WALLS"
+- "FREE 3-LOOP PACK INSIDE"
+- "4K 60FPS + DXV3 READY"
+- "BUILT FOR LED WALLS"
 palette: "cyber_cyan"
 is_affiliate: false
 cta_title: "CYBER-GRID VOL. 1 — 15 Seamless 4K LED Stage Loops"
 cta_subtitle: "Includes 4K MP4 + 1080p 60fps DXV3 (Resolume) + HAP Alpha transparent overlays. Start with the $0 Free 3-Loop Lite Pack."
 cta_button: "Download Free Lite Pack / Pro Bundle on Payhip"
-cta_url: "https://payhip.com/yourusername"
+cta_url: "https://payhip.com/LuminaLEDStudio"
 ---
 
 Modern LED video walls demand visuals engineered specifically for **high-contrast dark venues**. Generic stock backgrounds often look washed out from 30 meters away because they lack deep `#000000` black spaces and clean geometric silhouettes.
