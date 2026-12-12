@@ -1,0 +1,52 @@
+{
+  "name": "LuminaLED — Webhook to Pinterest API v5 ($0 Self-Hosted n8n)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "luminaled-pin",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "webhook-trigger-1",
+      "name": "GitHub Actions Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.pinterest.com/v5/pins",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ board_id: $json.body.board_id, title: $json.body.title, description: $json.body.description, link: $json.body.link, media_source: { source_type: 'image_url', url: $json.body.image_url } }) }}",
+        "options": {}
+      },
+      "id": "pinterest-create-2",
+      "name": "Create Pinterest Pin (API v5)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [540, 300]
+    }
+  ],
+  "connections": {
+    "GitHub Actions Webhook": {
+      "main": [
+        [
+          {
+            "node": "Create Pinterest Pin (API v5)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

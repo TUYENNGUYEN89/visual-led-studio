@@ -1,0 +1,2 @@
+# Drop custom LED visuals or 3D Blender renders here named `<post-slug>.jpg` or `<post-slug>.png`.
+# scripts/generate_pins.py automatically detects matching images and blends them into all 3 Pin templates.

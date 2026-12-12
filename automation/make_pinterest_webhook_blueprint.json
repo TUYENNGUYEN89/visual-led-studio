@@ -1,0 +1,67 @@
+{
+  "name": "LuminaLED — GitHub Actions Webhook to Public Pinterest Pin ($0 Free Tier)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": null,
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "expect": [
+          { "name": "pin_key", "type": "text" },
+          { "name": "title", "type": "text" },
+          { "name": "description", "type": "text" },
+          { "name": "link", "type": "text" },
+          { "name": "image_url", "type": "text" },
+          { "name": "board_name", "type": "text" },
+          { "name": "board_id", "type": "text" },
+          { "name": "category", "type": "text" },
+          { "name": "is_affiliate", "type": "boolean" },
+          { "name": "variant", "type": "number" }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "module": "pinterest:createPin",
+      "version": 4,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "board_id": "{{1.board_id}}",
+        "title": "{{1.title}}",
+        "description": "{{1.description}}",
+        "link": "{{1.link}}",
+        "media_source_type": "image_url",
+        "image_url": "{{1.image_url}}",
+        "alt_text": "{{1.title}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 320,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false
+    }
+  }
+}
