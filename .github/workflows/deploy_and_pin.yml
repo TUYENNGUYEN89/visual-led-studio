@@ -1,0 +1,203 @@
+name: Visual LED Full Autopilot — Auto-Write, Build, 1000x1500 Pins & Dispatch ($0)
+
+on:
+  push:
+    branches: ["main"]
+    paths-ignore:
+      - "data/published_pins.json"
+  schedule:
+    # 01:00 UTC daily: Auto-generate 1 new SEO article from data/topics_queue.json + rebuild site & RSS
+    - cron: "0 1 * * *"
+    # 02:00, 08:00, 14:00, 20:00 UTC daily: Dispatch 1 unpublished Pin/run = 4 pins/day (240 Make credits/mo)
+    - cron: "0 2,8,14,20 * * *"
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Autopilot action to run"
+        required: true
+        default: "full_autopilot"
+        type: choice
+        options:
+          - full_autopilot
+          - write_post_only
+          - build_only
+          - dispatch_pin_only
+      posts_count:
+        description: "Number of new posts to auto-generate (when writing)"
+        required: false
+        default: "1"
+      max_pins:
+        description: "Number of pins to dispatch (when dispatching)"
+        required: false
+        default: "1"
+      dry_run:
+        description: "Preview without committing or sending live pins"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "visual-led-full-autopilot"
+  cancel-in-progress: false
+
+jobs:
+  auto-write-post:
+    if: >
+      (github.event_name == 'schedule' && github.event.schedule == '0 1 * * *') ||
+      (github.event_name == 'workflow_dispatch' && (inputs.action == 'full_autopilot' || inputs.action == 'write_post_only'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Auto-generate next Visual LED Design article (Gemini Free Tier or Template fallback)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+        run: |
+          DRY_FLAG=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            DRY_FLAG="--dry-run"
+          fi
+          COUNT="${{ inputs.posts_count || '1' }}"
+          python scripts/auto_write_post.py --count "$COUNT" $DRY_FLAG
+
+      - name: Commit newly generated article to main
+        if: inputs.dry_run != true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/posts/
+          if ! git diff --cached --quiet; then
+            git commit -m "feat(content): auto-publish Visual LED guide [skip ci]"
+            git push
+          fi
+
+  build:
+    needs: auto-write-post
+    if: always() && (needs.auto-write-post.result == 'success' || needs.auto-write-post.result == 'skipped')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Unpack initial repository bundle if present (one-time bootstrap)
+        run: |
+          if [ -f "luminaled_repo_bundle.zip" ]; then
+            python -m zipfile -e luminaled_repo_bundle.zip .
+            rm -f luminaled_repo_bundle.zip
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            if ! git diff --cached --quiet; then
+              git commit -m "feat: unpack LuminaLED zero-cost Pinterest engine [skip ci]"
+              git push
+            fi
+          fi
+
+      - name: Install Pillow (only dependency)
+        run: pip install -r requirements.txt
+
+      - name: Generate 1000x1500 Vertical Pins (3 templates, zero EXIF) & Manifest
+        run: python scripts/generate_pins.py
+
+      - name: Build Static Blog, Strict RSS 2.0 & Sitemap
+        run: python scripts/build_site.py
+
+      - name: Validate strict RSS 2.0 XML integrity
+        run: |
+          python -c "import xml.etree.ElementTree as ET; r=ET.parse('public/rss.xml').getroot(); assert r.attrib.get('version')=='2.0'; print('RSS 2.0 OK:', len(r.findall('./channel/item')), 'items')"
+
+      - name: Upload site artifact for GitHub Pages ($0 Hosting)
+        if: vars.ENABLE_GITHUB_PAGES == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+      - name: Save pins_manifest.json for Dispatch job
+        uses: actions/upload-artifact@v4
+        with:
+          name: pins-manifest
+          path: public/pins_manifest.json
+          retention-days: 1
+
+  deploy-github-pages:
+    needs: build
+    if: vars.ENABLE_GITHUB_PAGES == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  dispatch-pin:
+    needs: build
+    if: >
+      (github.event_name == 'schedule' && github.event.schedule == '0 2,8,14,20 * * *') ||
+      (github.event_name == 'workflow_dispatch' && (inputs.action == 'full_autopilot' || inputs.action == 'dispatch_pin_only'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download pins_manifest.json
+        uses: actions/download-artifact@v4
+        with:
+          name: pins-manifest
+          path: public
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Dispatch Next Unpublished Pin (Zero-Waste Webhook or Pinterest API v5)
+        env:
+          DISPATCH_MODE: ${{ secrets.DISPATCH_MODE || 'webhook' }}
+          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+          PINTEREST_CLIENT_ID: ${{ secrets.PINTEREST_CLIENT_ID }}
+          PINTEREST_CLIENT_SECRET: ${{ secrets.PINTEREST_CLIENT_SECRET }}
+          PINTEREST_REFRESH_TOKEN: ${{ secrets.PINTEREST_REFRESH_TOKEN }}
+          PINTEREST_ACCESS_TOKEN: ${{ secrets.PINTEREST_ACCESS_TOKEN }}
+          PINTEREST_DEFAULT_BOARD_ID: ${{ secrets.PINTEREST_DEFAULT_BOARD_ID }}
+          PINTEREST_API_ENV: ${{ vars.PINTEREST_API_ENV || 'production' }}
+        run: |
+          DRY_FLAG=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            DRY_FLAG="--dry-run"
+          fi
+          MAX_PINS="${{ inputs.max_pins || '1' }}"
+          python scripts/dispatch_pin.py --mode "$DISPATCH_MODE" --max-pins "$MAX_PINS" $DRY_FLAG
+
+      - name: Commit updated published_pins.json ledger (Zero-Cost DB)
+        if: inputs.dry_run != true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/published_pins.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(pins): record dispatched pin [skip ci]"
+            git push
+          fi
