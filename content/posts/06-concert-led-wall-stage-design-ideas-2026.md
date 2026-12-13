@@ -17,10 +17,10 @@ pin_hooks:
   - "MODULAR TOTEM LAYOUTS"
 palette: "cyber_cyan"
 is_affiliate: false
-cta_title: "CYBER-GRID VOL. 1 — 15 Seamless Concert LED Stage Visuals"
+cta_title: "CYBER-GRID VOL. 1 — 15 Seamless 4K LED Stage Loops ($29)"
 cta_subtitle: "Engineered for festival mainstages and modular LED totems in 4K MP4, DXV3, and HAP Alpha."
-cta_button: "Explore 4K Concert Visual Pack"
-cta_url: "https://payhip.com/LuminaLEDStudio"
+cta_button: "Get CYBER-GRID VOL. 1 — $29 on Payhip"
+cta_url: "https://payhip.com/b/PASRZ"
 ---
 
 Wall-to-wall rectangular video slabs no longer define cutting-edge stage production. Modern concert design relies on broken geometries, modular panels, and true #000000 negative space to create three-dimensional depth and leave room for razor-sharp lighting fixtures. By calibrating panel pitch, anti-reflective mask design, and fixture synchronization, visual designers can transform a flat stage into an infinite optical void.
