@@ -17,10 +17,10 @@ pin_hooks:
 - "BUILT FOR LED WALLS"
 palette: "cyber_cyan"
 is_affiliate: false
-cta_title: "CYBER-GRID VOL. 1 — 15 Seamless 4K LED Stage Loops"
-cta_subtitle: "Includes 4K MP4 + 1080p 60fps DXV3 (Resolume) + HAP Alpha transparent overlays. Start with the $0 Free 3-Loop Lite Pack."
-cta_button: "Download Free Lite Pack / Pro Bundle on Payhip"
-cta_url: "https://payhip.com/LuminaLEDStudio"
+cta_title: "CYBER-GRID VOL. 1 — 15 Seamless 4K LED Stage & Resolume VJ Loops ($29)"
+cta_subtitle: "15 seamless 4K UHD (3840x2160) 120 BPM MP4 loops with pure #000000 LED black + 1-page Resolume DXV3 Quickstart PDF & Commercial License."
+cta_button: "Get CYBER-GRID VOL. 1 — $29 on Payhip"
+cta_url: "https://payhip.com/b/PASRZ"
 ---
 
 Modern LED video walls demand visuals engineered specifically for **high-contrast dark venues**. Generic stock backgrounds often look washed out from 30 meters away because they lack deep `#000000` black spaces and clean geometric silhouettes.
