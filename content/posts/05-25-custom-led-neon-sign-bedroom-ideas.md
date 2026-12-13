@@ -19,8 +19,8 @@ palette: "neon_magenta"
 is_affiliate: true
 cta_title: "Design Your Custom LED Flex Neon Sign (Cool-Touch & Dimmable)"
 cta_subtitle: "Custom typography & minimalist line art on clear laser-cut acrylic backing — safe for bedrooms & studios. (#ad)"
-cta_button: "Customize Your Bedroom Neon Sign"
-cta_url: "https://valoneon.com/?ref=YOUR_AFFILIATE_ID"
+cta_button: "Get the Pro Smart LED Blueprint ($19)"
+cta_url: "https://payhip.com/b/z27HN"
 ---
 
 Achieving an editorial, designer-grade result with **custom neon sign bedroom aesthetic** comes down to light diffusion, voltage planning, and color temperature discipline. Compare warm white vs pink/cyan neon palettes, acrylic backing shapes, dimmer controls, and eye-level placement above headboards.
