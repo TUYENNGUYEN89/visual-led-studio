@@ -19,8 +19,8 @@ palette: "neon_magenta"
 is_affiliate: true
 cta_title: "Design Your Custom LED Neon Sign (15%–20% Off Promo)"
 cta_subtitle: "Shatterproof silicone LED flex neon mounted on clear acrylic backing — cool to the touch, dimmable, and built for 50,000+ hours. (#ad)"
-cta_button: "Customize Your Neon Sign & Compare Smart LEDs"
-cta_url: "https://valoneon.com/?ref=YOUR_AFFILIATE_ID"
+cta_button: "Download Pro Smart LED Blueprint ($19)"
+cta_url: "https://payhip.com/b/z27HN"
 ---
 
 The secret behind viral Pinterest gaming setups and aesthetic creative studios isn't buying more RGB strips — it is **3-layer lighting hierarchy**. Slapping exposed RGB strips around a ceiling creates visual chaos, whereas combining diffused ambient washes with one focal neon piece looks editorial.
