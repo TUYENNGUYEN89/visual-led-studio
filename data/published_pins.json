@@ -80,6 +80,15 @@
       "mode": "webhook",
       "published_at_utc": "2026-12-17T18:51:45.878310+00:00",
       "http_status": 200
+    },
+    {
+      "pin_key": "floating-stairs-led-strip-wiring-guide::v1",
+      "slug": "floating-stairs-led-strip-wiring-guide",
+      "variant": 1,
+      "board_name": "Hidden Cove Lighting & Linear LED Interiors",
+      "mode": "webhook",
+      "published_at_utc": "2026-12-17T23:24:39.322438+00:00",
+      "http_status": 200
     }
   ]
 }
