@@ -125,6 +125,15 @@
       "mode": "webhook",
       "published_at_utc": "2026-12-19T07:33:44.453837+00:00",
       "http_status": 200
+    },
+    {
+      "pin_key": "4k-cyberpunk-vj-loops-led-stage-pack::v2",
+      "slug": "4k-cyberpunk-vj-loops-led-stage-pack",
+      "variant": 2,
+      "board_name": "4K VJ Loops & Resolume Motion Visuals",
+      "mode": "webhook",
+      "published_at_utc": "2026-12-19T13:55:00.253268+00:00",
+      "http_status": 200
     }
   ]
 }
