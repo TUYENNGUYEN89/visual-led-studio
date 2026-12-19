@@ -143,6 +143,15 @@
       "mode": "webhook",
       "published_at_utc": "2026-12-19T18:09:45.820086+00:00",
       "http_status": 200
+    },
+    {
+      "pin_key": "govee-vs-nanoleaf-custom-neon-gaming-room::v2",
+      "slug": "govee-vs-nanoleaf-custom-neon-gaming-room",
+      "variant": 2,
+      "board_name": "Gaming Setup & Smart RGB Room Aesthetics",
+      "mode": "webhook",
+      "published_at_utc": "2026-12-19T22:50:51.275926+00:00",
+      "http_status": 200
     }
   ]
 }
