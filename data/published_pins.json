@@ -134,6 +134,15 @@
       "mode": "webhook",
       "published_at_utc": "2026-12-19T13:55:00.253268+00:00",
       "http_status": 200
+    },
+    {
+      "pin_key": "concert-led-wall-stage-design-ideas-2026::v2",
+      "slug": "concert-led-wall-stage-design-ideas-2026",
+      "variant": 2,
+      "board_name": "LED Wall Stage Design & Concert Visuals",
+      "mode": "webhook",
+      "published_at_utc": "2026-12-19T18:09:45.820086+00:00",
+      "http_status": 200
     }
   ]
 }
