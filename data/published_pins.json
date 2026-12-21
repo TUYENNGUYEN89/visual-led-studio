@@ -179,6 +179,15 @@
       "mode": "webhook",
       "published_at_utc": "2026-12-20T23:09:49.991751+00:00",
       "http_status": 200
+    },
+    {
+      "pin_key": "govee-glide-hexa-vs-nanoleaf-shapes::v1",
+      "slug": "govee-glide-hexa-vs-nanoleaf-shapes",
+      "variant": 1,
+      "board_name": "Gaming Setup & Smart RGB Room Aesthetics",
+      "mode": "webhook",
+      "published_at_utc": "2026-12-21T08:33:07.264201+00:00",
+      "http_status": 200
     }
   ]
 }
