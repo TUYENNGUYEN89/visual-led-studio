@@ -188,6 +188,15 @@
       "mode": "webhook",
       "published_at_utc": "2026-12-21T08:33:07.264201+00:00",
       "http_status": 200
+    },
+    {
+      "pin_key": "free-4k-led-stage-vj-loops-starter-kit::v2",
+      "slug": "free-4k-led-stage-vj-loops-starter-kit",
+      "variant": 2,
+      "board_name": "4K VJ Loops & Resolume Motion Visuals",
+      "mode": "webhook",
+      "published_at_utc": "2026-12-21T21:58:06.975053+00:00",
+      "http_status": 200
     }
   ]
 }
