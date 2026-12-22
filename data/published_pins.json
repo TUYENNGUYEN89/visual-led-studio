@@ -206,6 +206,15 @@
       "mode": "webhook",
       "published_at_utc": "2026-12-22T08:34:33.699688+00:00",
       "http_status": 200
+    },
+    {
+      "pin_key": "dj-booth-led-mapping-layouts-club::v2",
+      "slug": "dj-booth-led-mapping-layouts-club",
+      "variant": 2,
+      "board_name": "LED Wall Stage Design & Concert Visuals",
+      "mode": "webhook",
+      "published_at_utc": "2026-12-22T20:15:55.428428+00:00",
+      "http_status": 200
     }
   ]
 }
