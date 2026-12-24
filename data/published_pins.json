@@ -260,6 +260,15 @@
       "mode": "webhook",
       "published_at_utc": "2026-12-24T19:50:50.041814+00:00",
       "http_status": 200
+    },
+    {
+      "pin_key": "corporate-keynote-led-stage-backgrounds::v2",
+      "slug": "corporate-keynote-led-stage-backgrounds",
+      "variant": 2,
+      "board_name": "Corporate Event & Church LED Backdrops",
+      "mode": "webhook",
+      "published_at_utc": "2026-12-24T23:57:50.910975+00:00",
+      "http_status": 200
     }
   ]
 }
