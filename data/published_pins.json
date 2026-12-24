@@ -251,6 +251,15 @@
       "mode": "webhook",
       "published_at_utc": "2026-12-24T08:26:27.400638+00:00",
       "http_status": 200
+    },
+    {
+      "pin_key": "wood-slat-acoustic-wall-led-strip-guide::v2",
+      "slug": "wood-slat-acoustic-wall-led-strip-guide",
+      "variant": 2,
+      "board_name": "Hidden Cove Lighting & Linear LED Interiors",
+      "mode": "webhook",
+      "published_at_utc": "2026-12-24T19:50:50.041814+00:00",
+      "http_status": 200
     }
   ]
 }
