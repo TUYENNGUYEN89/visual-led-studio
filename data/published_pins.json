@@ -269,6 +269,15 @@
       "mode": "webhook",
       "published_at_utc": "2026-12-24T23:57:50.910975+00:00",
       "http_status": 200
+    },
+    {
+      "pin_key": "techno-rave-monochrome-laser-vj-loops::v1",
+      "slug": "techno-rave-monochrome-laser-vj-loops",
+      "variant": 1,
+      "board_name": "4K VJ Loops & Resolume Motion Visuals",
+      "mode": "webhook",
+      "published_at_utc": "2026-12-25T08:42:04.613575+00:00",
+      "http_status": 200
     }
   ]
 }
