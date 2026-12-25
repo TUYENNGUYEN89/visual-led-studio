@@ -287,6 +287,15 @@
       "mode": "webhook",
       "published_at_utc": "2026-12-25T19:37:31.110651+00:00",
       "http_status": 200
+    },
+    {
+      "pin_key": "best-24v-cob-led-strips-tested-2026::v2",
+      "slug": "best-24v-cob-led-strips-tested-2026",
+      "variant": 2,
+      "board_name": "Hidden Cove Lighting & Linear LED Interiors",
+      "mode": "webhook",
+      "published_at_utc": "2026-12-25T23:45:17.117528+00:00",
+      "http_status": 200
     }
   ]
 }
