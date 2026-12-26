@@ -314,6 +314,15 @@
       "mode": "webhook",
       "published_at_utc": "2026-12-26T18:40:41.631846+00:00",
       "http_status": 200
+    },
+    {
+      "pin_key": "plaster-in-trimless-led-wall-channels::v2",
+      "slug": "plaster-in-trimless-led-wall-channels",
+      "variant": 2,
+      "board_name": "Hidden Cove Lighting & Linear LED Interiors",
+      "mode": "webhook",
+      "published_at_utc": "2026-12-26T23:26:47.217202+00:00",
+      "http_status": 200
     }
   ]
 }
