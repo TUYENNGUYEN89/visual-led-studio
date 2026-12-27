@@ -332,6 +332,15 @@
       "mode": "webhook",
       "published_at_utc": "2026-12-27T08:24:07.199844+00:00",
       "http_status": 200
+    },
+    {
+      "pin_key": "ultra-wide-32-9-led-wall-visual-specs::v2",
+      "slug": "ultra-wide-32-9-led-wall-visual-specs",
+      "variant": 2,
+      "board_name": "LED Wall Stage Design & Concert Visuals",
+      "mode": "webhook",
+      "published_at_utc": "2026-12-27T18:45:00.487271+00:00",
+      "http_status": 200
     }
   ]
 }
