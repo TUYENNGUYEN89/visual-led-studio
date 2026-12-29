@@ -377,6 +377,15 @@
       "mode": "webhook",
       "published_at_utc": "2026-12-29T09:13:43.664591+00:00",
       "http_status": 200
+    },
+    {
+      "pin_key": "best-govee-desk-monitor-backlight-setup::v2",
+      "slug": "best-govee-desk-monitor-backlight-setup",
+      "variant": 2,
+      "board_name": "Gaming Setup & Smart RGB Room Aesthetics",
+      "mode": "webhook",
+      "published_at_utc": "2026-12-29T21:05:39.912261+00:00",
+      "http_status": 200
     }
   ]
 }
