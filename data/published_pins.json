@@ -404,6 +404,15 @@
       "mode": "webhook",
       "published_at_utc": "2026-12-30T20:36:08.905048+00:00",
       "http_status": 200
+    },
+    {
+      "pin_key": "virtual-production-xr-led-volume-plates::v1",
+      "slug": "virtual-production-xr-led-volume-plates",
+      "variant": 1,
+      "board_name": "Architectural LED Facade & Interactive Art",
+      "mode": "webhook",
+      "published_at_utc": "2026-12-31T09:02:12.335777+00:00",
+      "http_status": 200
     }
   ]
 }
