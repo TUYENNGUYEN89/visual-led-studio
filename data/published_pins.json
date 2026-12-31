@@ -413,6 +413,15 @@
       "mode": "webhook",
       "published_at_utc": "2026-12-31T09:02:12.335777+00:00",
       "http_status": 200
+    },
+    {
+      "pin_key": "nanoleaf-lines-shapes-wall-patterns::v2",
+      "slug": "nanoleaf-lines-shapes-wall-patterns",
+      "variant": 2,
+      "board_name": "Gaming Setup & Smart RGB Room Aesthetics",
+      "mode": "webhook",
+      "published_at_utc": "2026-12-31T20:49:06.473818+00:00",
+      "http_status": 200
     }
   ]
 }
