@@ -422,6 +422,15 @@
       "mode": "webhook",
       "published_at_utc": "2026-12-31T20:49:06.473818+00:00",
       "http_status": 200
+    },
+    {
+      "pin_key": "kitchen-under-cabinet-cob-led-3000k::v1",
+      "slug": "kitchen-under-cabinet-cob-led-3000k",
+      "variant": 1,
+      "board_name": "Hidden Cove Lighting & Linear LED Interiors",
+      "mode": "webhook",
+      "published_at_utc": "2027-01-01T09:26:51.963562+00:00",
+      "http_status": 200
     }
   ]
 }
